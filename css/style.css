@@ -663,7 +663,8 @@ video {
   flex-basis: min(calc((var(--screen-height) - 118 * var(--u)) * 1.6), 100%);
   background: #000;
 }
-.presentation-slide .category-tile-media {
+.presentation-slide .category-tile-media,
+.design-full-image {
   object-fit: contain;
   background: #000;
 }

@@ -478,6 +478,16 @@ const DESIGN_PROJECTS = {
       '30-hoodie-front-back-iwfts-white.png',
     ].map(name => `media/design/kwazii-merch/${name}`),
   },
+  'karri-merch': {
+    title: 'KARRI',
+    category: 'merchandise',
+    containImages: true,
+    images: [
+      'media/design/karri-merch/10-washed-longsleeve-redo.png',
+      'media/design/karri-merch/11-shorts-redo.png',
+      'media/design/karri-merch/overview.jpg',
+    ],
+  },
 };
 
 /* PHOTOGRAPHY PROJECTS — individual photos within each category */
@@ -941,7 +951,7 @@ function renderDesignProject(categorySlug, projectSlug) {
   setActiveNav('#/design');
   const images = project.images.map((src, index) => `
     <div class="category-tile${project.presentation ? ' presentation-slide' : ''}">
-      <img class="category-tile-media" src="${escapeHtml(src)}" alt="${escapeHtml(project.title)} — ${project.presentation ? 'presentation page' : 'design'} ${index + 1}"
+      <img class="category-tile-media${project.containImages ? ' design-full-image' : ''}" src="${escapeHtml(src)}" alt="${escapeHtml(project.title)} — ${project.presentation ? 'presentation page' : 'design'} ${index + 1}"
         ${index < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
     </div>`).join('');
   mount(tpl(`
