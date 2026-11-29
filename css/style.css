@@ -668,6 +668,9 @@ video {
   object-fit: contain;
   background: #000;
 }
+.design-focus-right {
+  object-position: 70% center;
+}
 /* Design categories use the shared grid without inventing subcategory copy. */
 .design-tile .tile-rest-title {
   line-height: 1.05;

@@ -482,10 +482,17 @@ const DESIGN_PROJECTS = {
     title: 'KARRI',
     category: 'merchandise',
     containImages: true,
+    coverImageIndices: [1],
+    rightFocusImageIndices: [1],
     images: [
       'media/design/karri-merch/10-washed-longsleeve-redo.png',
       'media/design/karri-merch/11-shorts-redo.png',
-      'media/design/karri-merch/overview.jpg',
+      'media/design/karri-merch/01-white-tee.jpg',
+      'media/design/karri-merch/02-black-photo-tee.jpg',
+      'media/design/karri-merch/03-black-longsleeve.jpg',
+      'media/design/karri-merch/04-washed-longsleeve.jpg',
+      'media/design/karri-merch/05-hoodie.jpg',
+      'media/design/karri-merch/06-shorts.jpg',
     ],
   },
 };
@@ -951,7 +958,7 @@ function renderDesignProject(categorySlug, projectSlug) {
   setActiveNav('#/design');
   const images = project.images.map((src, index) => `
     <div class="category-tile${project.presentation ? ' presentation-slide' : ''}">
-      <img class="category-tile-media${project.containImages ? ' design-full-image' : ''}" src="${escapeHtml(src)}" alt="${escapeHtml(project.title)} — ${project.presentation ? 'presentation page' : 'design'} ${index + 1}"
+      <img class="category-tile-media${project.containImages && !project.coverImageIndices?.includes(index) ? ' design-full-image' : ''}${project.rightFocusImageIndices?.includes(index) ? ' design-focus-right' : ''}" src="${escapeHtml(src)}" alt="${escapeHtml(project.title)} — ${project.presentation ? 'presentation page' : 'design'} ${index + 1}"
         ${index < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
     </div>`).join('');
   mount(tpl(`
