@@ -86,6 +86,15 @@ const MUSIC_VIDEOS = [
 
   /* DIGITAL */
   {
+    slug: 'babys-recap',
+    category: 'video-digital',
+    artist: "BABY'S",
+    title: 'RECAP',
+    file: 'media/video-previews/babys-recap-full.mp4',
+    poster: 'media/video-previews/babys-recap-poster.jpg',
+    preview: 'media/video-previews/babys-recap-preview.mp4',
+  },
+  {
     slug: 'cale-at-aera',
     category: 'video-digital',
     artist: 'CALE',
@@ -1023,8 +1032,8 @@ function renderProject(slug) {
   const artist = project ? project.artist : '';
   const title = ((detail.title || (project && project.title) || '') + '').toUpperCase();
   const poster = project ? project.poster : '';
-  const isVideo = !!(videoProject && (videoProject.youtubeId || videoProject.vimeoId));
-  const provider = videoProject && videoProject.youtubeId ? 'youtube' : 'vimeo';
+  const isVideo = !!(videoProject && (videoProject.youtubeId || videoProject.vimeoId || videoProject.file));
+  const provider = videoProject && videoProject.file ? 'file' : videoProject && videoProject.youtubeId ? 'youtube' : 'vimeo';
   const videoId = videoProject ? videoProject.youtubeId || videoProject.vimeoId || '' : '';
 
   const playerTitle = `${title}${artist ? ` · ${artist}` : ''}`;
@@ -1034,7 +1043,7 @@ function renderProject(slug) {
   const playerInner = isVideo
     ? `
       <img class="project-player-poster" src="${escapeHtml(poster)}" alt="${escapeHtml(title || artist)}">
-      <button class="project-play-btn" data-provider="${provider}" data-video-id="${escapeHtml(videoId)}" data-start-at="${videoProject.startAt ?? 3}" aria-label="Play video">
+      <button class="project-play-btn" data-provider="${provider}" data-video-id="${escapeHtml(videoId)}" data-video-src="${escapeHtml(videoProject.file || '')}" data-start-at="${videoProject.startAt ?? 3}" aria-label="Play video">
         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
       </button>
       <div class="project-player-bar">
@@ -1077,6 +1086,17 @@ function renderProject(slug) {
       const provider = playBtn.dataset.provider;
       const videoId = playBtn.dataset.videoId;
       const startAt = Number(playBtn.dataset.startAt);
+      if (provider === 'file') {
+        const player = document.getElementById('projectPlayer');
+        const video = document.createElement('video');
+        video.src = playBtn.dataset.videoSrc;
+        video.controls = true;
+        video.playsInline = true;
+        video.setAttribute('aria-label', `Play ${title || artist}`);
+        player.replaceChildren(video);
+        video.play().catch(() => {});
+        return;
+      }
       let embedUrl = '';
       if (provider === 'youtube') {
         embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&start=${startAt}`;
