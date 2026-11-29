@@ -481,8 +481,6 @@ const DESIGN_PROJECTS = {
   'karri-merch': {
     title: 'KARRI',
     category: 'merchandise',
-    containImages: true,
-    coverImageIndices: [1],
     rightFocusImageIndices: [1],
     images: [
       'media/design/karri-merch/10-washed-longsleeve-redo.png',
