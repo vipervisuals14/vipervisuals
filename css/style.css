@@ -658,6 +658,15 @@ video {
   }
 }
 
+/* Presentation pages stay whole and readable rather than being cropped like portraits. */
+.presentation-grid .presentation-slide {
+  flex-basis: min(calc((var(--screen-height) - 118 * var(--u)) * 1.6), 100%);
+  background: #000;
+}
+.presentation-slide .category-tile-media {
+  object-fit: contain;
+  background: #000;
+}
 /* Design categories use the shared grid without inventing subcategory copy. */
 .design-tile .tile-rest-title {
   line-height: 1.05;
@@ -1529,6 +1538,19 @@ video {
   white-space: nowrap;
 }
 .footer-back:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+.footer-pdf {
+  margin-left: calc(24 * var(--u));
+  color: var(--text);
+  font-size: calc(9 * var(--u));
+  white-space: nowrap;
+}
+.footer-pdf:hover {
+  color: #3791de;
+}
+.footer-pdf:focus-visible {
   outline: 1px solid currentColor;
   outline-offset: 3px;
 }

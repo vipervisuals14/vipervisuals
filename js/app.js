@@ -437,7 +437,7 @@ const DESIGN_CATEGORIES = [
   {
     slug: 'brand-identity',
     label: 'BRAND IDENTITY',
-    poster: `${CDN}b6b20203-a625-4d43-b919-d3b11c50da83_rw_1920.jpg?h=2e42c3aa8d475a5ec72bd8544a825964`,
+    poster: 'media/design/karri-brand-identity/13.jpg',
   },
   {
     slug: 'merchandise',
@@ -455,6 +455,14 @@ const DESIGN_CATEGORIES = [
 /* Standalone artwork displayed within design categories. */
 const DESIGN_IMAGES = {};
 const DESIGN_PROJECTS = {
+  'karri-brand-identity': {
+    title: 'KARRI',
+    category: 'brand-identity',
+    cover: 'media/design/karri-brand-identity/13.jpg',
+    pdf: 'media/design/karri-brand-identity/presentation.pdf',
+    presentation: true,
+    images: Array.from({ length: 22 }, (_, i) => `media/design/karri-brand-identity/${String(i + 1).padStart(2, '0')}.jpg`),
+  },
   'kwazii-merch': {
     title: 'KWAZII MERCH',
     category: 'merchandise',
@@ -760,7 +768,13 @@ function getBackTarget() {
   const path = (location.hash || '#/').split('?')[0];
   if (path.startsWith('#/photo/')) return { href: '#/photo', label: 'Photography' };
   if (path.startsWith('#/video/')) return { href: '#/video', label: 'Video production' };
-  if (path === '#/design/merchandise/kwazii-merch') return { href: '#/design/merchandise', label: 'Merchandise' };
+  const designProjectMatch = path.match(/^#\/design\/([^/]+)\/([^/]+)$/);
+  if (designProjectMatch) {
+    const [, categorySlug, projectSlug] = designProjectMatch;
+    const category = DESIGN_CATEGORIES.find(item => item.slug === categorySlug);
+    const project = DESIGN_PROJECTS[projectSlug];
+    if (category && project && project.category === categorySlug) return { href: `#/design/${categorySlug}`, label: category.label };
+  }
   if (path.startsWith('#/design/')) return { href: '#/design', label: 'Design' };
 
   const projectMatch = path.match(/^#\/project\/([^/]+)$/);
@@ -782,13 +796,14 @@ function getBackTarget() {
   return { href: '#/', label: 'Home' };
 }
 
-function renderFooter() {
+function renderFooter(pdfUrl = '') {
   const back = getBackTarget();
   const igIcon = `<img class="footer-image-icon" src="assets/img/social/instagram-win98.png" alt="">`;
   const mailIcon = `<img class="footer-image-icon" src="assets/img/social/email-win98.png" alt="">`;
   return `
     <footer class="site-footer">
       <a class="footer-back" href="${escapeHtml(back.href)}" aria-label="Back to ${escapeHtml(back.label)}"><span aria-hidden="true">←</span> BACK</a>
+      ${pdfUrl ? `<a class="footer-pdf" href="${escapeHtml(pdfUrl)}" target="_blank" rel="noopener">VIEW PDF</a>` : ''}
       <div class="footer-social">
         <a href="https://www.instagram.com/thevipervisuals" target="_blank" rel="noopener" class="footer-link footer-image-link" aria-label="Instagram">${igIcon}</a>
         <a href="mailto:hello@vipervisuals.ca" target="_blank" rel="noopener" class="footer-link footer-image-link" aria-label="Email">${mailIcon}</a>
@@ -904,7 +919,7 @@ function renderDesignSubcategory(slug) {
         </div>`).join('');
   const projectTiles = projects.map(([projectSlug, project]) => `
         <a href="#/design/${escapeHtml(slug)}/${escapeHtml(projectSlug)}" class="category-tile photo-project-tile" aria-label="${escapeHtml(project.title)}">
-          <img class="category-tile-media" src="${escapeHtml(project.images[0])}" alt="">
+          <img class="category-tile-media" src="${escapeHtml(project.cover || project.images[0])}" alt="">
           <div class="tile-rest-fade" aria-hidden="true"></div>
           <div class="tile-rest-lockup"><span class="tile-rest-title">${escapeHtml(project.title)}</span></div>
         </a>`).join('');
@@ -925,14 +940,14 @@ function renderDesignProject(categorySlug, projectSlug) {
   document.body.className = '';
   setActiveNav('#/design');
   const images = project.images.map((src, index) => `
-    <div class="category-tile">
-      <img class="category-tile-media" src="${escapeHtml(src)}" alt="${escapeHtml(project.title)} — design ${index + 1}"
+    <div class="category-tile${project.presentation ? ' presentation-slide' : ''}">
+      <img class="category-tile-media" src="${escapeHtml(src)}" alt="${escapeHtml(project.title)} — ${project.presentation ? 'presentation page' : 'design'} ${index + 1}"
         ${index < 3 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
     </div>`).join('');
   mount(tpl(`
     <section class="design-category">
-      <div class="category-grid" role="region" aria-label="${escapeHtml(project.title)} gallery" tabindex="0">${images}</div>
-      ${renderFooter()}
+      <div class="category-grid${project.presentation ? ' presentation-grid' : ''}" role="region" aria-label="${escapeHtml(project.title)} gallery" tabindex="0">${images}</div>
+      ${renderFooter(project.pdf)}
     </section>
   `));
 }
@@ -1275,6 +1290,7 @@ function router() {
   if (!hash.startsWith('#')) hash = '#/';
   const [path] = hash.split('?');
   const slugMatch = path.match(/^#\/project\/([^/]+)$/);
+  const designProjectMatch = path.match(/^#\/design\/([^/]+)\/([^/]+)$/);
 
   closeMobile();
 
@@ -1302,8 +1318,8 @@ function router() {
     renderPhotoSubcategory('photo-commercial');
   } else if (path === '#/design') {
     renderDesignCategories();
-  } else if (path === '#/design/merchandise/kwazii-merch') {
-    renderDesignProject('merchandise', 'kwazii-merch');
+  } else if (designProjectMatch) {
+    renderDesignProject(designProjectMatch[1], designProjectMatch[2]);
   } else if (path.startsWith('#/design/')) {
     renderDesignSubcategory(path.slice('#/design/'.length));
   } else if (path === '#/social') {
