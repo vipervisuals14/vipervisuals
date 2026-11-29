@@ -86,15 +86,6 @@ const MUSIC_VIDEOS = [
 
   /* DIGITAL */
   {
-    slug: 'babys-recap',
-    category: 'video-digital',
-    artist: "BABY'S",
-    title: 'RECAP',
-    file: 'media/video-previews/babys-recap-full.mp4',
-    poster: 'media/video-previews/babys-recap-poster.jpg',
-    preview: 'media/video-previews/babys-recap-preview.mp4',
-  },
-  {
     slug: 'cale-at-aera',
     category: 'video-digital',
     artist: 'CALE',
@@ -120,6 +111,15 @@ const MUSIC_VIDEOS = [
     vimeoId: '1247410730',
     poster: 'media/video-previews/singhara-v2-poster.jpg',
     preview: 'media/video-previews/singhara-v2.mp4',
+  },
+  {
+    slug: 'babys-recap',
+    category: 'video-digital',
+    artist: "BABY'S",
+    title: 'RECAP',
+    file: 'media/video-previews/babys-recap-full.mp4',
+    poster: 'media/video-previews/babys-recap-poster.jpg',
+    preview: 'media/video-previews/babys-recap-preview.mp4',
   },
 
   /* LIVE */
