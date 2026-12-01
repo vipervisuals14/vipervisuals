@@ -475,10 +475,11 @@ const DESIGN_PROJECTS = {
   'kwazii-merch': {
     title: 'KWAZII MERCH',
     category: 'merchandise',
+    cover: 'media/design/kwazii-merch/16-spotlight-hanger-iwfts-white.png',
     images: [
-      '16-spotlight-hanger-iwfts-white.png',
       '17-concrete-plinth-wish-black.png',
       '18-folded-stack-wish-iwfts.png',
+      '16-spotlight-hanger-iwfts-white.png',
       '19-polybag-flash-iwfts-black.png',
       '20-concrete-wall-flirted-white-back.png',
       '21-chrome-chair-full-circle-black-back.png',
